@@ -9,17 +9,28 @@ import { IconBack, IconHome, IconMap, IconNext } from '../components/icons';
 import { Scenery } from '../components/Scenery';
 import { Guide } from '../components/Guide';
 
-/** Na šírku dve strany vedľa seba (otvorená knižka), na výšku jedna. */
-function usePerSpread(): number {
-  const q = '(orientation: landscape) and (min-width: 700px)';
-  const [two, setTwo] = useState(() => window.matchMedia(q).matches);
+/**
+ * Dve strany vedľa seba (otvorená knižka), keď je na ne dosť miesta, inak jedna.
+ * Rozhoduje skutočný priestor pre knižku, nie veľkosť celého okna.
+ */
+function usePerSpread(ref: React.RefObject<HTMLDivElement | null>): number {
+  const [per, setPer] = useState(1);
   useEffect(() => {
-    const m = window.matchMedia(q);
-    const on = () => setTwo(m.matches);
-    m.addEventListener('change', on);
-    return () => m.removeEventListener('change', on);
-  }, []);
-  return two ? 2 : 1;
+    const el = ref.current;
+    if (!el) return;
+    const measure = () => {
+      const { width, height } = el.getBoundingClientRect();
+      // dve strany sa oplatia, len ak nebudú oveľa menšie ako jedna strana
+      const twoPageW = Math.min(width, height * 1.38) / 2;
+      const onePageW = Math.min(width, height * 0.7, 460);
+      setPer(twoPageW >= onePageW * 0.8 && width >= 520 ? 2 : 1);
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [ref]);
+  return per;
 }
 
 /** Stabilné „náhodné“ natočenie nálepky podľa jej id. */
@@ -102,7 +113,7 @@ function Page({ page, newIds }: { page: StickerPage; newIds: Set<string> }) {
           <span className="page-icon" aria-hidden>
             {page.icon}
           </span>
-          {page.title}
+          <span className="page-title">{page.title}</span>
         </span>
         <span className="page-count" aria-label={`${earnedCount} z ${page.capacity} nálepiek`}>
           ★ {earnedCount}/{page.capacity}
@@ -119,7 +130,8 @@ function Page({ page, newIds }: { page: StickerPage; newIds: Set<string> }) {
 
 export function StickerBook() {
   const { data, active, update } = useStore();
-  const per = usePerSpread();
+  const areaRef = useRef<HTMLDivElement>(null);
+  const per = usePerSpread(areaRef);
   const [spread, setSpread] = useState(0);
   const spreads = Math.ceil(STICKER_PAGES.length / per);
   const current = Math.min(spread, spreads - 1);
@@ -161,38 +173,36 @@ export function StickerBook() {
         </div>
       </header>
       <main className="book-layout">
-        <RoundButton label="Predchádzajúca strana" variant="sun" size="xl" disabled={current === 0} onClick={() => setSpread(current - 1)}>
-          <IconBack />
-        </RoundButton>
-        <div className={`book-cover pages-${pages.length}`}>
-          <div className="book-spread" key={current}>
-            {pages.map((p) => (
-              <Page key={p.id} page={p} newIds={newIds.current} />
-            ))}
-            {pages.length === 2 && (
-              <div className="spiral" aria-hidden>
-                {Array.from({ length: 9 }, (_, i) => (
-                  <span key={i} />
-                ))}
-              </div>
-            )}
+        <div className="book-area" ref={areaRef}>
+          <div className={`book-cover pages-${pages.length}`}>
+            <div className="book-spread" key={`${per}-${current}`}>
+              {pages.map((p) => (
+                <Page key={p.id} page={p} newIds={newIds.current} />
+              ))}
+              {pages.length === 2 && (
+                <div className="spiral" aria-hidden>
+                  {Array.from({ length: 9 }, (_, i) => (
+                    <span key={i} />
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
         </div>
-        <RoundButton
-          label="Ďalšia strana"
-          variant="sun"
-          size="xl"
-          disabled={current >= spreads - 1}
-          onClick={() => setSpread(current + 1)}
-        >
-          <IconNext />
-        </RoundButton>
+        <div className="book-nav">
+          <RoundButton label="Predchádzajúca strana" variant="sun" disabled={current === 0} onClick={() => setSpread(current - 1)}>
+            <IconBack />
+          </RoundButton>
+          <div className="book-dots" aria-hidden>
+            {Array.from({ length: spreads }, (_, i) => (
+              <span key={i} className={i === current ? 'on' : ''} />
+            ))}
+          </div>
+          <RoundButton label="Ďalšia strana" variant="sun" disabled={current >= spreads - 1} onClick={() => setSpread(current + 1)}>
+            <IconNext />
+          </RoundButton>
+        </div>
       </main>
-      <div className="book-dots" aria-hidden>
-        {Array.from({ length: spreads }, (_, i) => (
-          <span key={i} className={i === current ? 'on' : ''} />
-        ))}
-      </div>
     </div>
   );
 }

@@ -158,9 +158,9 @@ img { user-select: none; -webkit-user-drag: none; }
 .dock-btn:active { transform: translateY(5px); box-shadow: 0 2px 0 rgba(0, 0, 0, 0.12); }
 
 /* ---------- obrázok zvieratka ---------- */
-.animal-pic { border-radius: 50%; display: grid; place-items: center; overflow: hidden; aspect-ratio: 1; }
+.animal-pic { container-type: inline-size; border-radius: 50%; display: grid; place-items: center; overflow: hidden; aspect-ratio: 1; }
 .animal-pic img { width: 100%; height: 100%; object-fit: contain; }
-.animal-pic .emoji { font-size: 3rem; }
+.animal-pic .emoji { font-size: 58cqw; line-height: 1; } /* emoji sa vždy zmestí do krúžku */
 .animal-pic.big { width: min(40vmin, 250px); height: min(40vmin, 250px); }
 .animal-pic.huge { width: min(42vmin, 280px); height: min(42vmin, 280px); }
 .animal-pic.silhouette .emoji { filter: brightness(0); opacity: 0.13; }
@@ -359,7 +359,7 @@ img { user-select: none; -webkit-user-drag: none; }
   animation: popIn 0.3s both;
 }
 .bubble::before { content: ''; position: absolute; top: -14px; right: 92px; border: 10px solid transparent; border-bottom: 12px solid #f6a55a; border-top: 0; }
-@media (max-width: 600px) { .bubble::before { display: none; } }
+@media (max-width: 600px), (max-height: 500px) { .bubble::before { display: none; } .bubble { font-size: 1rem; padding: 6px 14px; border-width: 3px; } }
 
 /* ---------- mapa ---------- */
 
@@ -382,7 +382,9 @@ img { user-select: none; -webkit-user-drag: none; }
 .sk-village .wall { fill: #fff3d6; stroke: #d9b98f; }
 .sk-village .roof { fill: #e58b6b; }
 .map-token { position: absolute; transform: translate(-50%, -50%); border: none; background: none; padding: 0; width: clamp(44px, 8cqw, 80px); height: clamp(44px, 8cqw, 80px); }
-.world .map-token { width: clamp(56px, 8vw, 80px); height: clamp(56px, 8vw, 80px); }
+.world .map-token { width: clamp(44px, min(8vw, 13vh), 80px); height: clamp(44px, min(8vw, 13vh), 80px); }
+.world .globe { font-size: clamp(26px, 7vh, 44px); }
+@media (max-height: 520px) { .world { gap: 4px; padding: 8px; } .world-label { font-size: 0.7rem; } }
 .world .map-token { position: static; transform: none; }
 .map-token .animal-pic { width: 100%; height: 100%; border: 3px solid #fff; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12); }
 .map-token.here .animal-pic { animation: popIn 0.6s both; }
@@ -442,7 +444,10 @@ img { user-select: none; -webkit-user-drag: none; }
 .qr-dl a { color: var(--green-d); font-weight: 800; padding: 6px 12px; border-radius: 10px; background: var(--green-soft); text-decoration: none; }
 
 /* ---------- knižka nálepiek ---------- */
-.book-layout { flex: 1; display: flex; align-items: center; justify-content: center; gap: 16px; min-height: 0; }
+.book-layout { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 10px; min-height: 0; }
+/* priestor pre knižku – knižka sa doň zmestí celá (container query) */
+.book-area { flex: 1; width: 100%; min-height: 0; container-type: size; display: grid; place-items: center; }
+.book-nav { display: flex; align-items: center; justify-content: center; gap: 20px; }
 /* obálka knižky: farebná, s bodkami */
 .book-cover {
   --cover: #68b448;
@@ -450,10 +455,10 @@ img { user-select: none; -webkit-user-drag: none; }
   border-radius: 30px;
   background: radial-gradient(circle at 12px 12px, rgba(255, 255, 255, 0.25) 4px, transparent 5px) 0 0 / 28px 28px, var(--cover);
   box-shadow: 0 10px 0 #4f9a35, 0 18px 30px rgba(40, 90, 20, 0.22);
-  width: min(100%, 1000px, calc((100dvh - 190px) * 1.42));
+  width: min(100cqw, 1000px, 100cqh * 1.38);
   min-width: 0;
 }
-.book-cover.pages-1 { width: min(100%, 460px, calc((100dvh - 250px) * 0.72)); }
+.book-cover.pages-1 { width: min(100cqw, 460px, 100cqh * 0.7); }
 .book-spread { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; animation: pageIn 0.35s ease-out; }
 .book-cover.pages-1 .book-spread { grid-template-columns: 1fr; }
 @keyframes pageIn { from { transform: perspective(900px) rotateY(-10deg); opacity: 0.4; } to { transform: none; opacity: 1; } }
@@ -462,6 +467,7 @@ img { user-select: none; -webkit-user-drag: none; }
 .spiral span { width: 30px; height: 14px; border-radius: 10px; border: 4px solid #c9ced3; border-top-color: #f1f3f5; background: transparent; box-shadow: 0 2px 0 rgba(0, 0, 0, 0.12); }
 
 .book-page {
+  container-type: inline-size;
   position: relative; overflow: hidden; min-width: 0;
   display: flex; flex-direction: column; gap: clamp(6px, 1.4vmin, 12px);
   padding: clamp(10px, 2.2vmin, 20px);
@@ -487,15 +493,32 @@ img { user-select: none; -webkit-user-drag: none; }
 .decor-2 { bottom: 3%; left: 6%; z-index: 1; }
 .decor-3 { bottom: 4%; right: 8%; z-index: 1; }
 .decor-4 { top: 66%; right: 30%; opacity: 0.5; }
-.page-head { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.page-head { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 6px; min-width: 0; }
 .page-ribbon {
   display: inline-flex; align-items: center; gap: 6px; min-width: 0;
-  padding: 4px 14px 4px 6px; border-radius: 999px; background: #fff; border: 3px solid var(--ribbon);
-  color: var(--ribbon); font-weight: 800; font-size: clamp(0.8rem, 2.1vmin, 1.1rem); line-height: 1.2;
+  /* text sa prispôsobí šírke strany a nikdy nevyčnieva z rámčeka */
+  max-width: 100%; flex: 0 1 auto; overflow: hidden;
+  padding: 3px 12px 3px 6px; border-radius: 18px; background: #fff; border: 3px solid var(--ribbon);
+  color: var(--ribbon); font-weight: 800; font-size: clamp(0.7rem, 5.6cqw, 1.1rem); line-height: 1.15;
+  text-wrap: balance;
   box-shadow: 0 3px 0 var(--ribbon);
 }
-.page-icon { font-size: 1.5em; line-height: 1; }
-.page-count { flex-shrink: 0; font-weight: 800; color: var(--ribbon); font-size: clamp(0.8rem, 2vmin, 1rem); background: rgba(255, 255, 255, 0.8); padding: 2px 10px; border-radius: 999px; }
+.page-icon { font-size: 1.25em; line-height: 1.3; flex-shrink: 0; }
+.page-title {
+  min-width: 0; overflow: hidden; overflow-wrap: normal; word-break: normal; line-height: 1.4; padding-top: 1px;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2;
+}
+/* úzka strana: počítadlo pod nadpis */
+@container (max-width: 300px) {
+  .page-head { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .page-ribbon { font-size: clamp(0.7rem, 7cqw, 1rem); }
+}
+/* veľmi malá strana: len ikona (dieťa sa riadi obrázkom a farbou) */
+@container (max-width: 190px) {
+  .page-title { display: none; }
+  .page-ribbon { padding: 2px 6px; }
+}
+.page-count { flex-shrink: 0; white-space: nowrap; font-weight: 800; color: var(--ribbon); font-size: clamp(0.65rem, 4.6cqw, 1rem); background: rgba(255, 255, 255, 0.8); padding: 2px 10px; border-radius: 999px; }
 .slot-grid { position: relative; z-index: 2; flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(4, 1fr); gap: clamp(6px, 1.6vmin, 14px); min-height: 0; }
 .slot { position: relative; border-radius: 22%; display: grid; place-items: center; min-width: 0; min-height: 0; aspect-ratio: 1; margin: auto; width: 100%; max-height: 100%; }
 .slot .animal-pic { width: 100%; height: 100%; border-radius: inherit; }
@@ -511,19 +534,11 @@ img { user-select: none; -webkit-user-drag: none; }
 .slot.sticker.is-new { animation: peel 0.9s cubic-bezier(0.3, 1.5, 0.5, 1) 0.3s both; }
 @keyframes peel { from { transform: rotate(-30deg) scale(0.2) translateY(-40px); opacity: 0; } to { transform: rotate(var(--tilt)) scale(1); opacity: 1; } }
 .sparkle { position: absolute; top: -14%; right: -14%; font-size: clamp(18px, 4vmin, 32px); animation: popIn 0.5s 1.1s both; }
-.book-dots { display: flex; justify-content: center; gap: 10px; padding: 10px 0 4px; }
+.book-dots { display: flex; justify-content: center; gap: 10px; }
 .book-dots span { width: 14px; height: 14px; border-radius: 50%; background: #f3e6b9; }
 .book-dots span.on { background: #ffc93c; transform: scale(1.2); }
-@media (orientation: portrait) {
-  .book-layout { flex-wrap: wrap; align-content: center; }
-  .book-layout .book-cover { order: -1; flex-basis: 100%; }
-}
 .home-bottom { gap: 20px; }
-@media (orientation: portrait) {
-  .book-layout { flex-wrap: wrap; }
-  .book-layout .book-spread { order: -1; flex-basis: 100%; }
-  .page-stickers { flex-direction: column; }
-}
+
 
 @media (max-width: 520px) {
   :root { --tap: 60px; --tap-xl: 78px; }

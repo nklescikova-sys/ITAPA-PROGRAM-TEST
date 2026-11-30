@@ -22,6 +22,7 @@ QR kód, ktorý otvorí dané písmeno priamo v aplikácii.
 9. [Testy](#9-testy)
 10. [Rozhodnutia a predpoklady](#10-rozhodnutia-a-predpoklady)
 11. [Inšpirácia z konkurencie](#11-inšpirácia-z-konkurencie-čo-sme-prevzali-a-čomu-sa-vyhýbame)
+12. [Landing page](#12-landing-page)
 
 ---
 
@@ -41,7 +42,8 @@ QR kód, ktorý otvorí dané písmeno priamo v aplikácii.
    ```bash
    npm run dev
    ```
-6. V prehliadači otvorte adresu, ktorú vypíše terminál (zvyčajne <http://localhost:5173>).
+6. V prehliadači otvorte adresu, ktorú vypíše terminál (zvyčajne <http://localhost:5173>). Na hlavnej adrese je
+   **landing page**, aplikácia je na <http://localhost:5173/app/>.
 
 **Vyskúšanie na mobile/tablete v tej istej Wi-Fi sieti:** spustite `npm run dev -- --host` a v mobile otvorte
 adresu „Network“, ktorú vypíše terminál (napr. `http://192.168.1.20:5173`). Pozor: funkcia „pridať na plochu“
@@ -57,7 +59,8 @@ a offline režim fungujú až na adrese s `https://` (po nasadení, pozri nižš
 | `npm run qr` | vygeneruje QR kódy do priečinka `qr/` |
 | `npm run nahravky` | vypíše zoznam viet na nahranie |
 | `npm run obrazky` | znova vygeneruje zástupné obrázky zvieratiek |
-| `npx vite build --mode artifact && npx tsx scripts/artifact-page.ts` | pripraví náhľad do jedného súboru (`dist-artifact/page.html`) pre claude.ai |
+| `npx vite build --mode artifact && npx tsx scripts/artifact-page.ts` | pripraví náhľad aplikácie do jedného súboru (`dist-artifact/page.html`) pre claude.ai |
+| `npx vite build --mode artifact-landing && npx tsx scripts/landing-page.ts <adresa-aplikácie>` | pripraví náhľad landing page (`dist-artifact-landing/page.html`) |
 
 ## 2. Nasadenie na internet
 
@@ -123,7 +126,8 @@ preto je aplikácia nastavená na podpriečinok `/abeceda/`. Postup:
            uses: actions/deploy-pages@v4
    ```
 3. Po uložení do vetvy `main` sa aplikácia sama nasadí (stav uvidíte v záložke **Actions**).
-4. Aplikácia bude na adrese `https://nklescikova-sys.github.io/ITAPA-PROGRAM-TEST/abeceda/`.
+4. Landing page bude na adrese `https://nklescikova-sys.github.io/ITAPA-PROGRAM-TEST/abeceda/` a aplikácia na
+   `https://nklescikova-sys.github.io/ITAPA-PROGRAM-TEST/abeceda/app/`.
 
 ### Pridanie na plochu
 
@@ -312,16 +316,19 @@ npm run qr
 ```
 
 Vygeneruje `qr/qr-a.svg`, `qr/qr-a.png` … `qr/qr-e.png` podľa `VITE_BASE_URL` v `.env`.
-Každý kód vedie na adresu typu `…/#/pismeno/a` a otvorí priamo dané písmeno (pri viacerých profiloch sa
+Každý kód vedie na adresu typu `…/app/#/pismeno/a` (aplikácia je v podpriečinku `app/`, na hlavnej adrese je
+landing page) a otvorí priamo dané písmeno (pri viacerých profiloch sa
 najprv zobrazí výber dieťaťa). QR kódy sa dajú stiahnuť aj v aplikácii v časti **Pre rodičov → QR kódy**.
 
-> Kódy v priečinku `qr/` sú vygenerované pre adresu `https://nklescikova-sys.github.io/ITAPA-PROGRAM-TEST/abeceda/`.
+> Kódy v priečinku `qr/` sú vygenerované pre adresu `https://nklescikova-sys.github.io/ITAPA-PROGRAM-TEST/abeceda/app/`.
 > Ak aplikáciu nasadíte inde, zmeňte `.env` a kódy vygenerujte znova.
 
 ## 8. Štruktúra projektu a dátový model
 
 ```
 abeceda/
+├── index.html              LANDING PAGE (statická stránka pre rodičov, štýly v src/landing/landing.css)
+├── app/index.html          aplikácia (React)
 ├── .env                    adresa aplikácie (VITE_BASE_URL)
 ├── public/
 │   ├── images/             obrázky zvieratiek (zatiaľ zástupné SVG) a 3D reliéf mapy
@@ -411,6 +418,20 @@ LetterSchool, Writing Wizard, Khan Academy Kids, ABCmouse a ďalšie:
 krokov, takže dieťa vždy vie, kde je. Cestička 5 krokov má obrázky (ruka, ceruzka, ucho, žiarovka, bublina).
 Tlačidlá sú veľké a „hmotné“ (s tieňom ako hračka); domček je vždy vľavo hore, reproduktor vpravo hore,
 zelená šípka „Ďalej“ vpravo (u ľavákov vľavo).
+
+## 12. Landing page
+
+Statická stránka pre rodičov je v súbore `index.html` (texty priamo v HTML) a jej štýly v `src/landing/landing.css`
+(rovnaké farby, písma a sovička ako v aplikácii). Nemá žiadny JavaScript, písma sú uložené lokálne a nič
+nesťahuje z cudzích serverov.
+
+- **Obsah:** úvod s ukážkou (tablet, mobil, strana zošita s QR kódom), Ako to funguje (zošit → QR kód → aplikácia),
+  päť krokov písmena, odmeny (mapa, knižka), čo dostane rodič, písmená A–E, časté otázky, výzva a pätička.
+- **Snímky aplikácie** sú v `public/landing/` (`home.webp`, `trace.webp`, `map.webp`, `book.webp`). Keď sa
+  aplikácia zmení, treba ich nafotiť znova (napr. v prehliadači pri šírke 1180 px, mobil 390 px).
+- **Tlačidlá „Otvoriť aplikáciu“** vedú na `app/`.
+- **Doplniť pred zverejnením:** kontakt (e-mail alebo web), informácie o zošite (kde a za koľko kúpiť), názov
+  aplikácie, ak sa zmení pracovný názov „Abeceda“, a odkaz na zásady ochrany súkromia.
 
 ## 10. Rozhodnutia a predpoklady
 

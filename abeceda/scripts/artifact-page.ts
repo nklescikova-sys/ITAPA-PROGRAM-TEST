@@ -6,7 +6,7 @@ import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 const dir = 'dist-artifact/assets';
 const files = readdirSync(dir);
 const css = files.filter((f) => f.endsWith('.css')).map((f) => readFileSync(`${dir}/${f}`, 'utf8')).join('\n');
-const js = files.filter((f) => f.startsWith('index') && f.endsWith('.js')).map((f) => readFileSync(`${dir}/${f}`, 'utf8')).join('\n');
+const js = files.filter((f) => f.endsWith('.js')).map((f) => readFileSync(`${dir}/${f}`, 'utf8')).join('\n');
 const page = `<title>Abeceda</title>
 <style>${css}</style>
 <div id="root"></div>

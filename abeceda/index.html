@@ -3,13 +3,289 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#68B448" />
+    <meta name="theme-color" content="#6CC04A" />
+    <meta name="description" content="Zošit na obťahovanie písmen a aplikácia, ktorá k nemu hovorí. Pre deti od 4 do 6 rokov, bez reklám, bez účtov a bez internetu." />
     <link rel="icon" href="icons/icon-192.png" />
     <link rel="apple-touch-icon" href="icons/icon-192.png" />
-    <title>Abeceda</title>
+    <title>Abeceda – písmenká, ktoré ožijú</title>
+    <link rel="stylesheet" href="/src/landing/landing.css" />
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <!-- ===== navigácia ===== -->
+    <header class="nav band">
+      <a class="logo" href="#top" aria-label="Abeceda – na začiatok">Abeceda</a>
+      <nav class="nav-links" aria-label="Hlavná navigácia">
+        <a href="#ako">Ako to funguje</a>
+        <a href="#kroky">Čo dieťa robí</a>
+        <a href="#rodicia">Pre rodičov</a>
+        <a href="#otazky">Otázky</a>
+      </nav>
+      <a class="btn btn-small" href="app/">Otvoriť aplikáciu</a>
+    </header>
+
+    <main id="top">
+      <!-- ===== úvod ===== -->
+      <section class="hero">
+        <svg class="hero-sky" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#cfeaff" />
+              <stop offset="1" stop-color="#f4fbff" />
+            </linearGradient>
+          </defs>
+          <rect width="1440" height="760" fill="url(#sky)" />
+          <circle cx="1270" cy="130" r="70" fill="#ffe08a" />
+          <circle cx="1270" cy="130" r="100" fill="#ffe08a" opacity=".3" />
+          <g fill="#fff">
+            <ellipse cx="220" cy="120" rx="80" ry="28" /><ellipse cx="270" cy="100" rx="52" ry="34" /><ellipse cx="170" cy="104" rx="38" ry="24" />
+            <ellipse cx="860" cy="80" rx="60" ry="22" /><ellipse cx="900" cy="64" rx="38" ry="24" />
+          </g>
+          <path d="M0 590 C240 500 460 520 700 580 C960 645 1160 520 1440 560 V760 H0 Z" fill="#c3e8a9" />
+          <path d="M0 660 C220 610 420 625 640 660 C900 700 1120 620 1440 645 V760 H0 Z" fill="#a5d98a" />
+        </svg>
+        <div class="hero-inner band">
+          <div class="hero-text">
+            <h1>Písmenká, ktoré ožijú</h1>
+            <p class="lead">
+              Zošit na obťahovanie písmen a aplikácia, ktorá k nemu hovorí. Dieťa obtiahne písmeno ceruzkou, naskenuje QR kód
+              a písmeno ho privíta hlasom, zvieratkom aj hrou.
+            </p>
+            <div class="cta-row">
+              <a class="btn" href="app/">Vyskúšať aplikáciu</a>
+              <a class="btn btn-ghost" href="#ako">Ako to funguje</a>
+            </div>
+            <ul class="chips" aria-label="Hlavné vlastnosti">
+              <li><span class="chip-dot c-green"></span>Pre deti od 4 do 6 rokov</li>
+              <li><span class="chip-dot c-orange"></span>Bez reklám a nákupov</li>
+              <li><span class="chip-dot c-blue"></span>Funguje aj bez internetu</li>
+            </ul>
+          </div>
+
+          <!-- obraz: tablet, mobil, stránka zošita a sovička -->
+          <div class="hero-pic" aria-label="Ukážka: domovská obrazovka na tablete, písanie písmena A na mobile a stránka zošita s QR kódom">
+            <figure class="device tablet">
+              <img src="landing/home.webp" width="1400" height="973" alt="Domovská obrazovka aplikácie s kartami písmen A až E" />
+            </figure>
+            <figure class="device phone">
+              <img src="landing/trace.webp" width="600" height="1298" alt="Obťahovanie písmena A ružovou pastelkou" />
+            </figure>
+            <figure class="workbook" aria-hidden="true">
+              <svg viewBox="0 0 160 200">
+                <g stroke="#cfe6c1" stroke-width="1.4"><line x1="10" y1="56" x2="150" y2="56" /><line x1="10" y1="140" x2="150" y2="140" /></g>
+                <line x1="10" y1="98" x2="150" y2="98" stroke="#cfe6c1" stroke-width="1.2" stroke-dasharray="4 4" />
+                <g fill="none" stroke="#2b2b3a" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round">
+                  <path d="M80 56 L46 140" /><path d="M80 56 L114 140" /><path d="M60 110 L100 110" />
+                </g>
+                <circle cx="80" cy="56" r="5" fill="#6cc04a" />
+                <text x="80" y="178" text-anchor="middle" font-size="16" font-weight="800" fill="#2f8a1e" font-family="Baloo 2, sans-serif">A ako aligátor</text>
+              </svg>
+              <img class="workbook-qr" src="landing/qr-a.svg" width="48" height="48" alt="" />
+            </figure>
+            <svg class="owl hero-owl" viewBox="0 0 120 124" aria-hidden="true"><use href="#owl" /></svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== ako to funguje ===== -->
+      <section id="ako" class="band how">
+        <div class="wrap">
+          <h2>Papier a obrazovka sa dopĺňajú</h2>
+          <p class="section-lead">Ceruzka v ruke učí správny úchop a tlak. Aplikácia pridá hlas, poradie ťahov a radosť z hry.</p>
+          <ol class="how-steps">
+            <li>
+              <div class="how-pic">
+                <svg viewBox="0 0 120 90" aria-hidden="true">
+                  <rect x="18" y="8" width="84" height="74" rx="8" fill="#fff" stroke="#d9e8cf" stroke-width="2" />
+                  <path d="M60 20 L42 68 M60 20 L78 68 M49 50 L71 50" stroke="#2b2b3a" stroke-width="3" stroke-dasharray="5 4" fill="none" stroke-linecap="round" />
+                  <path d="M60 20 L42 68" stroke="#ff7a8a" stroke-width="5" stroke-linecap="round" />
+                  <g transform="rotate(35 92 30)"><rect x="86" y="6" width="12" height="46" rx="3" fill="#ffc83d" /><path d="M86 52 L92 64 L98 52 Z" fill="#f6d7a7" /><path d="M90.5 59 L92 64 L93.5 59 Z" fill="#2b2b3a" /></g>
+                </svg>
+              </div>
+              <h3><span class="num">1</span>Obtiahne písmeno v zošite</h3>
+              <p>Každá strana zošita patrí jednému písmenku: veľké aj malé, zvieratko a štvorlinajka ako v 1. ročníku.</p>
+            </li>
+            <li>
+              <div class="how-pic">
+                <svg viewBox="0 0 120 90" aria-hidden="true">
+                  <rect x="40" y="6" width="42" height="78" rx="9" fill="#2b2b3a" />
+                  <rect x="44" y="13" width="34" height="62" rx="4" fill="#e3f4fd" />
+                  <g fill="#2b2b3a"><rect x="49" y="26" width="9" height="9" /><rect x="64" y="26" width="9" height="9" /><rect x="49" y="41" width="9" height="9" /><rect x="66" y="43" width="5" height="5" /><rect x="60" y="36" width="4" height="4" /><rect x="58" y="48" width="4" height="4" /></g>
+                  <path d="M46 58 H76" stroke="#4fb3e8" stroke-width="3" stroke-linecap="round" />
+                </svg>
+              </div>
+              <h3><span class="num">2</span>Naskenuje QR kód na strane</h3>
+              <p>Stačí fotoaparát mobilu alebo tabletu. Kód otvorí v aplikácii presne to písmenko, na ktorom dieťa práve je.</p>
+            </li>
+            <li>
+              <div class="how-pic">
+                <svg viewBox="0 0 120 90" aria-hidden="true"><use href="#owl" x="30" y="4" width="60" height="62" /><path d="M20 80 Q60 66 100 80" stroke="#a5d98a" stroke-width="6" fill="none" stroke-linecap="round" /></svg>
+              </div>
+              <h3><span class="num">3</span>Písmenko ožije</h3>
+              <p>Sovička ho privíta, ukáže, ako sa písmeno píše, a pripraví krátku hru so zvieratkom aj anglickým slovíčkom.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ===== päť krokov ===== -->
+      <section id="kroky" class="band steps">
+        <div class="wrap steps-grid">
+          <div>
+            <h2>Päť krátkych krokov pri každom písmenku</h2>
+            <p class="section-lead">Jedno písmenko je jedno krátke posedenie. Na konci sovička navrhne oddych, nie ďalšie kolo.</p>
+            <ol class="journey">
+              <li style="--c: #6cc04a">
+                <span class="j-icon"><svg viewBox="0 0 24 24"><path d="M8 13V6.5a1.5 1.5 0 013 0V12M11 11V5a1.5 1.5 0 013 0v6M14 11V6.5a1.5 1.5 0 013 0V14c0 3.5-2.5 6-6 6-2.2 0-3.6-.9-4.8-2.6L4 14.2a1.5 1.5 0 012.4-1.8L8 14" /></svg></span>
+                <div><h3>Zoznámenie</h3><p>„A ako aligátor.“ Písmeno a zvieratko sa predstavia hlasom.</p></div>
+              </li>
+              <li style="--c: #ff9f43">
+                <span class="j-icon"><svg viewBox="0 0 24 24"><path d="M4 20l1.2-4.6L15.8 4.8a2 2 0 012.8 0l.6.6a2 2 0 010 2.8L8.6 18.8zM13.8 6.8l3.4 3.4" /></svg></span>
+                <div><h3>Píšem</h3><p>Veľké a malé písmeno, každé 3-krát. Ťah sa vyfarbí, len keď ide správnym smerom a v správnom poradí. Pri treťom opakovaní už bez šípok.</p></div>
+              </li>
+              <li style="--c: #ffc83d">
+                <span class="j-icon"><svg viewBox="0 0 24 24"><path d="M7 9a5 5 0 0110 0c0 3-2.5 3.8-3 6-.4 1.8-1.4 4-4 4M10 10a2 2 0 014 0" /></svg></span>
+                <div><h3>Počúvam</h3><p>„Ktoré zvieratko začína na A?“ Dieťa vyberá z troch obrázkov podľa sluchu.</p></div>
+              </li>
+              <li style="--c: #4fb3e8">
+                <span class="j-icon"><svg viewBox="0 0 24 24"><path d="M9 17h6M10 20.5h4M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0012 3z" /></svg></span>
+                <div><h3>Zaujímavosť</h3><p>„Aligátor má v papuli asi osemdesiat zubov.“ Krátka veta, ktorú si deti zapamätajú.</p></div>
+              </li>
+              <li style="--c: #a98be8">
+                <span class="j-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4zM8.5 9.5h7M8.5 12.5h4.5" /></svg></span>
+                <div><h3>Po anglicky</h3><p><i lang="en">Alligator</i>. Slovíčko vysloví anglický hlas a dieťa ho nájde medzi obrázkami.</p></div>
+              </li>
+            </ol>
+          </div>
+          <figure class="device phone tall">
+            <img src="landing/trace.webp" width="600" height="1298" loading="lazy" alt="Obťahovanie písmena A: prvý ťah je vyfarbený, čísla a šípky ukazujú ďalšie ťahy" />
+          </figure>
+        </div>
+      </section>
+
+      <!-- ===== odmeny ===== -->
+      <section class="band rewards">
+        <div class="wrap">
+          <h2>Odmeny, ktoré nekričia</h2>
+          <p class="section-lead">Žiadne ohňostroje ani rebríčky. Za každé písmenko pribudne zvieratko na mape a nálepka v knižke.</p>
+          <div class="reward-grid">
+            <figure class="reward">
+              <div class="device tablet flat"><img src="landing/map.webp" width="1400" height="973" loading="lazy" alt="Mapa Slovenska s reliéfom a zvieratkami na miestach, kde žijú" /></div>
+              <figcaption>
+                <h3>Mapa Slovenska</h3>
+                <p>Bobor sa nasťahuje k Dunaju, ďateľ do lesov Poľany, žriebä do Topoľčianok. Aligátor, delfín a emu majú miesto vo „Svete“.</p>
+              </figcaption>
+            </figure>
+            <figure class="reward">
+              <div class="device tablet flat"><img src="landing/book.webp" width="1400" height="973" loading="lazy" alt="Knižka nálepiek so zvieratkami zo Slovenska a zo sveta" /></div>
+              <figcaption>
+                <h3>Knižka nálepiek</h3>
+                <p>Každé zvieratko je nálepka. Ťuknutím zaznie jeho meno po slovensky aj po anglicky. Strany sú pripravené aj na ďalšie témy.</p>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== pre rodičov ===== -->
+      <section id="rodicia" class="band parents">
+        <div class="wrap">
+          <h2>Čo dostanete vy ako rodič</h2>
+          <ul class="promise-grid">
+            <li><h3>Bez reklám a nákupov</h3><p>V detskej časti nie sú reklamy, nákupy ani odkazy von z aplikácie.</p></li>
+            <li><h3>Bez účtov</h3><p>Nič sa neprihlasuje ani neodosiela. Pokrok sa ukladá len vo vašom zariadení.</p></li>
+            <li><h3>Funguje offline</h3><p>Po prvom otvorení stačí aj režim lietadlo. Dá sa pridať na plochu ako aplikácia.</p></li>
+            <li><h3>Pokojný dizajn</h3><p>Nič nebliká, nič netlačí na čas. Jemné animácie a tiché tóny.</p></li>
+            <li><h3>Prehľad pokroku</h3><p>Ktoré písmenká sú hotové, kde dieťa potrebovalo pomoc a kedy naposledy hralo.</p></li>
+            <li><h3>Tipy na spoločnú hru</h3><p>Pri každom písmenku nápad, ako v učení pokračovať bez obrazovky.</p></li>
+            <li><h3>Prispôsobenie</h3><p>Tri úrovne presnosti, režim pre ľavákov a až štyri profily detí.</p></li>
+            <li><h3>Chránená časť pre rodičov</h3><p>Otvorí sa podržaním tlačidla a vyriešením príkladu, nie náhodným ťuknutím.</p></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ===== písmená ===== -->
+      <section class="band letters">
+        <div class="wrap">
+          <h2>Prvých päť písmeniek</h2>
+          <p class="section-lead">Aj s doplnkovými písmenkami Ä, Č a Ď. Ďalšie písmenká abecedy pripravujeme.</p>
+          <ul class="letter-row">
+            <li style="--c: #6cc04a; --s: #eaf7e1; --d: #2f8a1e"><b>A<small>a</small></b><img src="images/aligator.svg" width="96" height="96" alt="" /><span>aligátor</span></li>
+            <li style="--c: #ff9f43; --s: #fff1e0; --d: #b85c00"><b>B<small>b</small></b><img src="images/bobor.svg" width="96" height="96" alt="" /><span>bobor</span></li>
+            <li style="--c: #ffc83d; --s: #fff8da; --d: #9a6e00"><b>C<small>c</small></b><img src="images/cvrcek.svg" width="96" height="96" alt="" /><span>cvrček</span></li>
+            <li style="--c: #4fb3e8; --s: #e3f4fd; --d: #1d74a3"><b>D<small>d</small></b><img src="images/delfin.svg" width="96" height="96" alt="" /><span>delfín</span></li>
+            <li style="--c: #a98be8; --s: #f2ecfd; --d: #6447ae"><b>E<small>e</small></b><img src="images/emu.svg" width="96" height="96" alt="" /><span>emu</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ===== otázky ===== -->
+      <section id="otazky" class="band faq">
+        <div class="wrap faq-grid">
+          <h2>Časté otázky</h2>
+          <div class="faq-list">
+            <details open>
+              <summary>Pre aký vek je Abeceda?</summary>
+              <p>Pre deti od 4 do 6 rokov, ktoré ešte nečítajú. Všetky pokyny sú ozvučené a ovládanie je cez veľké obrázkové tlačidlá.</p>
+            </details>
+            <details>
+              <summary>Potrebujem k aplikácii zošit?</summary>
+              <p>Nie. Každé písmenko sa dá otvoriť aj priamo v aplikácii. Zošit pridáva písanie ceruzkou na papier, ktoré je pre ruku dôležité.</p>
+            </details>
+            <details>
+              <summary>Na akých zariadeniach funguje?</summary>
+              <p>Na mobile, tablete aj počítači, v bežnom prehliadači. Netreba nič inštalovať z obchodu. Písať sa dá prstom aj stylusom.</p>
+            </details>
+            <details>
+              <summary>Treba internet alebo účet?</summary>
+              <p>Účet netreba. Internet treba len pri prvom otvorení, potom aplikácia funguje aj offline.</p>
+            </details>
+            <details>
+              <summary>Čo ak zariadenie nehovorí po slovensky?</summary>
+              <p>Aplikácia používa hlas zariadenia. Ak slovenský hlas chýba, pokyn sa ukáže v bubline a v časti pre rodičov nájdete návod, ako hlas doinštalovať.</p>
+            </details>
+            <details>
+              <summary>Koľko to stojí?</summary>
+              <p>Táto verzia je skúšobná a je zadarmo. Obsahuje písmenká A až E.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== výzva ===== -->
+      <section class="band final">
+        <div class="wrap final-inner">
+          <svg class="owl final-owl" viewBox="0 0 120 124" aria-hidden="true"><use href="#owl" /></svg>
+          <div>
+            <h2>Vyskúšajte prvé písmenká</h2>
+            <p>Otvorte aplikáciu na tablete alebo mobile a nechajte sovičku, nech vás prevedie.</p>
+          </div>
+          <a class="btn btn-sun" href="app/">Otvoriť aplikáciu</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="band footer">
+      <div class="wrap footer-inner">
+        <span class="logo small">Abeceda</span>
+        <p>Skúšobná verzia. Aplikácia nezbiera žiadne údaje, nepoužíva analytiku ani reklamy.</p>
+        <nav aria-label="Odkazy v pätičke"><a href="app/">Aplikácia</a><a href="#ako">Ako to funguje</a><a href="#otazky">Otázky</a></nav>
+      </div>
+    </footer>
+
+    <!-- sovička (rovnaká ako v aplikácii) -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="owl" viewBox="0 0 120 124">
+        <path d="M28 30 L36 6 L50 26 Z" fill="#E8893A" /><path d="M92 30 L84 6 L70 26 Z" fill="#E8893A" />
+        <ellipse cx="60" cy="70" rx="44" ry="48" fill="#F6A55A" />
+        <ellipse cx="19" cy="78" rx="11" ry="24" fill="#E8893A" transform="rotate(12 19 78)" />
+        <ellipse cx="101" cy="78" rx="11" ry="24" fill="#E8893A" transform="rotate(-12 101 78)" />
+        <ellipse cx="60" cy="88" rx="27" ry="27" fill="#FFE9CC" />
+        <path d="M50 84 q4 4 8 0 M62 84 q4 4 8 0 M56 95 q4 4 8 0" stroke="#F3C79A" stroke-width="2.4" fill="none" stroke-linecap="round" />
+        <circle cx="30" cy="66" r="6" fill="#FF8FA3" opacity=".45" /><circle cx="90" cy="66" r="6" fill="#FF8FA3" opacity=".45" />
+        <g stroke="#2B2B3A" stroke-width="4.5" stroke-linecap="round" fill="none"><path d="M33 52 Q43 41 53 52" /><path d="M67 52 Q77 41 87 52" /></g>
+        <path d="M53 60 L67 60 L60 70 Z" fill="#FFC83D" />
+        <ellipse cx="48" cy="118" rx="8" ry="4" fill="#FFC83D" /><ellipse cx="72" cy="118" rx="8" ry="4" fill="#FFC83D" />
+      </symbol>
+    </svg>
   </body>
 </html>

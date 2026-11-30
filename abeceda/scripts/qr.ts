@@ -19,7 +19,8 @@ if (!base.endsWith('/')) base += '/';
 mkdirSync('qr', { recursive: true });
 const opts = { margin: 2, width: 1024, color: { dark: '#000000', light: '#ffffff' } };
 for (const l of LETTERS) {
-  const url = `${base}#/pismeno/${l.id}`;
+  // aplikácia beží na adrese …/app/ (na hlavnej adrese je landing page)
+  const url = `${base}app/#/pismeno/${l.id}`;
   writeFileSync(`qr/qr-${l.id}.svg`, await QRCode.toString(url, { ...opts, type: 'svg' }));
   await QRCode.toFile(`qr/qr-${l.id}.png`, url, opts);
   console.log(`✔ ${l.upper}: ${url}`);

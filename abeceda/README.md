@@ -448,6 +448,8 @@ nesťahuje z cudzích serverov.
   obťahuje **1-krát** (nie 3-krát), aby to zostalo dobrovoľné a krátke. Na mape sa objaví aj zvieratko
   doplnkového písmena (ak ho dieťa obtiahlo).
 - **Opakovania:** veľké aj malé písmeno 3-krát; pri treťom sú skryté šípky a čísla, začiatočné bodky ostávajú.
+- **Odmena po písmene:** hviezdička, tichý tón, sovička sa poteší a v rohu papiera jemne zatancuje zvieratko
+  písmena (pri doplnkovom písmene jeho zvieratko). Tanec trvá asi 2 sekundy, prebehne raz a nič nebliká.
 - **Zväčšenie tolerancie** po 3 neúspechoch platí do konca daného písmena (veľkého alebo malého) a potom sa vráti na nastavenú úroveň.
 - **Neúspech** = prst zdvihnutý pred dokončením ťahu, ktorý začal na začiatočnej bodke, alebo čiara nakreslená
   mimo začiatku. Samotné ťuknutie mimo bodky sa nepočíta (iba zabliká bodka).

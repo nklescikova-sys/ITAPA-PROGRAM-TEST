@@ -222,10 +222,13 @@ function TraceStep({ letter, setPrompt, onNext, cheer }: StepProps) {
   }
 
   const glyph = GLYPHS[phase.char];
+  // zvieratko, ktoré po dokončení písmena zatancuje (pri doplnkovom písmene jeho zvieratko)
+  const dancer = inExtra && letter.extra ? letter.extra.animal : letter.animal;
   return (
     <>
       <main className="stage trace">
         <div className={`board-wrap paper ${mode === 'celebrate' ? 'celebrate' : ''}`}>
+          <div className="paper-box">
           <TracingBoard
             inkColor={ink}
             key={`${inExtra}-${phaseIdx}-${rep}`}
@@ -241,7 +244,7 @@ function TraceStep({ letter, setPrompt, onNext, cheer }: StepProps) {
                 cheer();
                 speak(PHRASES.great);
                 setMode('celebrate');
-                setTimeout(finishLetter, 1600);
+                setTimeout(finishLetter, 2200); // čas na tanec zvieratka
               }
               if (ev === 'failed' && tracer.consecutiveFails >= MAX_FAILS) {
                 tracer.consecutiveFails = 0;
@@ -251,6 +254,12 @@ function TraceStep({ letter, setPrompt, onNext, cheer }: StepProps) {
               }
             }}
           />
+          {mode === 'celebrate' && (
+            <div className="dancer" aria-hidden>
+              <AnimalPic animal={dancer} />
+            </div>
+          )}
+          </div>
         </div>
         <div className="trace-footer">
           <div className="reps" aria-label={`Opakovanie ${rep + 1} z ${phase.reps}`}>

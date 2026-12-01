@@ -234,7 +234,8 @@ function TraceStep({ letter, setPrompt, onNext, cheer }: StepProps) {
             key={`${inExtra}-${phaseIdx}-${rep}`}
             glyph={glyph}
             tolerance={toleranceFor(data.settings.difficulty, boosted)}
-            showHints={phase.reps === 1 || rep < 2}
+            // šípky a čísla len pri prvom obťahovaní veľkého aj malého písmena (pri ďalších ostanú len bodky)
+            showHints={phase.reps === 1 || rep === 0}
             leftHanded={data.settings.leftHanded}
             demoKey={demoKey}
             onEvent={(ev, tracer) => {
@@ -286,9 +287,12 @@ function TraceStep({ letter, setPrompt, onNext, cheer }: StepProps) {
         </div>
       </main>
       <aside className="controls">
-        <RoundButton label="Ukáž mi" variant="sun" size="xl" onClick={showDemo}>
-          <IconHand />
-        </RoundButton>
+        {/* tlačidlo „Ukáž mi“ len pri prvom obťahovaní; neskôr sa ukážka spustí sama po 3 neúspechoch */}
+        {(phase.reps === 1 || rep === 0) && (
+          <RoundButton label="Ukáž mi" variant="sun" size="xl" onClick={showDemo}>
+            <IconHand />
+          </RoundButton>
+        )}
       </aside>
     </>
   );
@@ -496,6 +500,10 @@ function Finale({ letter, setPrompt }: StepProps) {
             </span>
           </button>
         </div>
+        <aside className="parent-tip" aria-label="Tip pre rodičov">
+          <span className="parent-tip-label">Tip pre rodičov</span>
+          <p>{letter.parentTips[0]}</p>
+        </aside>
       </main>
       <aside className="controls">
         <RoundButton label="Domov" size="xl" onClick={() => navigate('/')}>

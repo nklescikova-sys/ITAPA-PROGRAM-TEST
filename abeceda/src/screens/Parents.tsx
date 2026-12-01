@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { APP_NAME, LETTERS } from '../content/letters';
+import { GENERAL_TIPS } from '../content/tips';
 import type { Difficulty, Profile } from '../content/types';
 import { hasVoice, voicesReady } from '../lib/speech';
 import { navigate } from '../lib/router';
@@ -245,12 +246,29 @@ function SettingsPanel() {
 function Tips() {
   return (
     <section>
+      <h2 className="tips-heading">Hrajte sa aj bez obrazovky</h2>
+      <div className="general-tips">
+        {GENERAL_TIPS.map((t) => (
+          <div className="general-tip" key={t.title}>
+            <strong>{t.title}</strong>
+            <p>{t.text}</p>
+          </div>
+        ))}
+      </div>
+      <h2 className="tips-heading">Tipy ku každému písmenku</h2>
       {LETTERS.map((l) => (
-        <div className="tip" key={l.id}>
+        <div className="tip" key={l.id} style={{ ['--c' as string]: l.colors.main, ['--s' as string]: l.colors.soft, ['--d' as string]: l.colors.deep }}>
           <span className="tip-letter">{l.upper}</span>
           <div>
-            <strong>{l.animal.name}</strong>
-            <p>{l.parentTip}</p>
+            <strong>
+              {l.animal.name}
+              {l.extra ? ` · ${l.extra.upper} ako ${l.extra.animal.name}` : ''}
+            </strong>
+            <ul>
+              {l.parentTips.map((t) => (
+                <li key={t}>{t}</li>
+              ))}
+            </ul>
           </div>
         </div>
       ))}

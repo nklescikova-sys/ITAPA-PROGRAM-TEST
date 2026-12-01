@@ -42,8 +42,12 @@ export const LETTERS: LetterContent[] = [
         neuter: true,
       },
     },
-    parentTip:
-      'Spýtajte sa dieťaťa, koľko zubov má ono samo, a spolu ich spočítajte v zrkadle. Hľadajte doma veci, ktoré sa začínajú na A (auto, ananás).',
+    parentTips: [
+      'Spočítajte spolu zúbky v zrkadle. Koľko ich má dieťa a koľko vy?',
+      'Hľadajte doma veci, ktoré sa začínajú na A: auto, ananás, autobus. Kto nájde viac?',
+      'Zahrajte sa na aligátora: ruky sú papuľa, ktorá chňapne vždy, keď poviete slovo na A.',
+      'Pri slove žriebä vyslovujte spolu pomaly ž-r-i-e-b-ä. Kde sa schovalo ä?',
+    ],
   },
   {
     id: 'b',
@@ -61,7 +65,11 @@ export const LETTERS: LetterContent[] = [
       mapPlace: 'dunaj',
       soundPath: null,
     },
-    parentTip: 'Opýtajte sa dieťaťa, kde žije bobor a čo stavia. Skúste spolu postaviť hrádzu z kociek alebo paličiek.',
+    parentTips: [
+      'Opýtajte sa dieťaťa, kde žije bobor a čo stavia. Postavte spolu hrádzu z kociek alebo paličiek.',
+      'Hľadajte veci na B: banán, balón, bábika. Bobor ich môže „ohryzkať“ prstami.',
+      'Vytlieskajte slabiky: bo-bor, ba-nán, ba-ló-nik. Koľkokrát ste tlesli?',
+    ],
   },
   {
     id: 'c',
@@ -94,8 +102,11 @@ export const LETTERS: LetterContent[] = [
         soundPath: null,
       },
     },
-    parentTip:
-      'Vyjdite večer von a spolu počúvajte, či počuť cvrčky. Skúste napodobniť cvrlikanie trením dlaní o seba.',
+    parentTips: [
+      'Večer vonku spolu počúvajte, či počuť cvrčky. Skúste cvrlikanie napodobniť trením dlaní.',
+      'Č ako čmeliak: bzučte bzzz a hľadajte veci na Č, napríklad čiapku, čaj alebo čokoládu.',
+      'Nakreslite písmeno C prstom do piesku, krupice alebo na zarosené okno.',
+    ],
   },
   {
     id: 'd',
@@ -129,8 +140,11 @@ export const LETTERS: LetterContent[] = [
         soundPath: null,
       },
     },
-    parentTip:
-      'Opýtajte sa dieťaťa, kde žije delfín a či ste spolu niekedy videli more. Zahrajte sa na delfíny – jedno oko zatvorené, „pol mozgu spí“.',
+    parentTips: [
+      'Opýtajte sa dieťaťa, kde žije delfín. Pozrite si spolu fotky mora alebo z dovolenky.',
+      'Zahrajte sa na delfíny: jedno oko zatvorené, lebo pol mozgu práve spí.',
+      'Ď ako ďateľ: ťuknite prstom do stola ťuk-ťuk vždy, keď začujete slovo na D.',
+    ],
   },
   {
     id: 'e',
@@ -149,8 +163,11 @@ export const LETTERS: LetterContent[] = [
       worldPlace: 'Austrália',
       soundPath: null,
     },
-    parentTip:
-      'Porozprávajte sa, kto sa doma o čo stará – tak ako ocko emu sedí na vajíčkach. Skúste spolu „bežať ako emu“ na mieste.',
+    parentTips: [
+      'Porozprávajte sa, kto sa doma o čo stará, tak ako ocko emu sedí na vajíčkach.',
+      'Bežte spolu na mieste rýchlo ako emu. Kto vydrží dlhšie?',
+      'Hľadajte písmeno E na obaloch v kuchyni a na nápisoch počas prechádzky.',
+    ],
   },
 ];
 

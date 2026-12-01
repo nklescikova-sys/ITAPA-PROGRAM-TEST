@@ -62,8 +62,8 @@ export interface LetterContent {
   animal: Animal;
   /** doplnkové písmeno s diakritikou (voliteľné) */
   extra?: ExtraLetter;
-  /** tip na spoločnú hru pre rodiča */
-  parentTip: string;
+  /** tipy na spoločnú hru pre rodiča (prvý sa ukáže na konci písmena, všetky v časti pre rodičov) */
+  parentTips: string[];
   /** farba písmena – dieťa podľa nej spozná, kde je (karta, pozadie cesty, cestička) */
   colors: LetterColors;
 }

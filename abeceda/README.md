@@ -143,7 +143,7 @@ Logiku netreba meniť. Upravíte len obsah v priečinku `src/content/`:
 
 1. **`src/content/letters.ts`** – na koniec poľa `LETTERS` pridajte nový objekt podľa vzoru (napr. písmena B):
    `id` (malé písmeno do adresy), `upper`, `lower`, `animal` (názov SK/EN, obrázok, emoji, farba,
-   zaujímavosť, miesto na mape), voliteľne `extra` (doplnkové písmeno s diakritikou) a `parentTip`.
+   zaujímavosť, miesto na mape), voliteľne `extra` (doplnkové písmeno s diakritikou), `parentTips` (tipy pre rodičov) a `colors` (farba písmena).
 2. **`src/content/strokes.ts`** – do objektu `GLYPHS` doplňte ťahy veľkého aj malého písmena
    (a prípadne doplnkového písmena). Pomocné funkcie:
    - `line(x1, y1, x2, y2)` – úsečka v smere ťahu,
@@ -371,7 +371,7 @@ abeceda/
 }
 ```
 
-**Písmeno** (`LetterContent`): `id`, `upper`, `lower`, `animal`, voliteľne `extra` (doplnkové písmeno so zvieratkom), `parentTip`.
+**Písmeno** (`LetterContent`): `id`, `upper`, `lower`, `animal`, voliteľne `extra` (doplnkové písmeno so zvieratkom), `parentTips`, `colors`.
 **Zvieratko** (`Animal`): `name`, `nameEn`, `image`, `emoji`, `color`, `fact`, `mapPlace`, `soundPath`, `highlight?`, `neuter?`.
 **Glyf** (`Glyph`): `char`, `width`, `strokes` – zoznam ťahov, každý ťah je zoznam bodov v poradí ťahania.
 
@@ -398,7 +398,7 @@ LetterSchool, Writing Wizard, Khan Academy Kids, ABCmouse a ďalšie:
 | Čo ľudia chvália | Ako je to u nás |
 | --- | --- |
 | Priateľský sprievodca – zvieratko (Khan Academy Kids) | sovička, ktorá „rozpráva“, keď hovorí hlas, a poteší sa pri úspechu |
-| Postup: ťukni na začiatok → obťahuj → napíš bez pomôcok (LetterSchool) | zelená začiatočná bodka, 3 opakovania, pri treťom bez šípok a čísel |
+| Postup: ťukni na začiatok → obťahuj → napíš bez pomôcok (LetterSchool) | zelená začiatočná bodka, 3 opakovania, šípky a čísla len pri prvom |
 | Ukážka prstom a jasné hlasové pokyny (Writing Wizard) | tlačidlo „Ukáž mi“ s rukou, pokyn v každom kroku, tlačidlo „Zopakuj“ |
 | Motivujúce odmeny | hviezdičky za opakovanie, nálepky do knižky, zvieratko na mapu |
 | Možnosť voľby pre dieťa | dieťa si vyberá písmeno aj farbu pastelky |
@@ -447,7 +447,12 @@ nesťahuje z cudzích serverov.
 - **Doplnkové písmená:** po hlavnej časti ponuka áno/preskočiť. Pri „áno“ sa veľké aj malé doplnkové písmeno
   obťahuje **1-krát** (nie 3-krát), aby to zostalo dobrovoľné a krátke. Na mape sa objaví aj zvieratko
   doplnkového písmena (ak ho dieťa obtiahlo).
-- **Opakovania:** veľké aj malé písmeno 3-krát; pri treťom sú skryté šípky a čísla, začiatočné bodky ostávajú.
+- **Opakovania:** veľké aj malé písmeno 3-krát. Šípky, čísla ťahov a tlačidlo „Ukáž mi“ sú len pri prvom
+  obťahovaní; pri druhom a treťom ostanú len začiatočné bodky. Ukážka sa však prehrá sama, keď sa dieťaťu
+  3-krát po sebe nedarí (a tolerancia sa zväčší). Doplnkové písmená (1 opakovanie) majú pomôcky vždy.
+- **Tipy na hru s rodičmi:** všeobecné tipy v `src/content/tips.ts` (zobrazujú sa v časti pre rodičov a rovnaké
+  sú na landing page v sekcii „Hrajte sa aj bez obrazovky“), tipy ku každému písmenu v `parentTips` v `letters.ts`.
+  Prvý tip písmena sa ukáže rodičovi na konci písmena v nenápadnej karte „Tip pre rodičov“.
 - **Odmena po písmene:** hviezdička, tichý tón, sovička sa poteší a v rohu papiera jemne zatancuje zvieratko
   písmena (pri doplnkovom písmene jeho zvieratko). Tanec trvá asi 2 sekundy, prebehne raz a nič nebliká.
 - **Zväčšenie tolerancie** po 3 neúspechoch platí do konca daného písmena (veľkého alebo malého) a potom sa vráti na nastavenú úroveň.

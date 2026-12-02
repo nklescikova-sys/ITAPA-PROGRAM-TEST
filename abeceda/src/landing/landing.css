@@ -160,6 +160,23 @@ body::before { content: ''; position: fixed; inset: 0 0 auto; height: env(safe-a
 .letter-row img { width: min(96px, 80%); border-radius: 50%; border: 4px solid #fff; }
 .letter-row span { font-weight: 700; color: var(--d); }
 
+/* ---------- pracovné listy na tlač ---------- */
+.print { background: #fff; }
+.print-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+.sheet-preview { margin: 0; justify-self: center; width: 100%; max-width: 380px; transform: rotate(-2.5deg); }
+.sheet-preview img { border-radius: 6px; box-shadow: 0 2px 0 #e6e6ee, 0 22px 44px rgba(43, 43, 58, 0.16); }
+.print-text { display: flex; flex-direction: column; gap: 4px; }
+.print-list { margin: 18px 0 6px; padding-left: 22px; display: flex; flex-direction: column; gap: 6px; color: #3f4352; }
+.print-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 18px; }
+.print-letters-label { margin-top: 22px; font-weight: 700; color: var(--muted); }
+.print-letters { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+.pdf-letter {
+  width: 60px; height: 60px; border-radius: 18px; display: grid; place-items: center; text-decoration: none;
+  background: var(--s); color: var(--d); border: 3px solid #fff; font: 800 1.9rem/1 var(--display);
+  box-shadow: 0 5px 0 color-mix(in srgb, var(--c) 55%, #fff); transition: transform 0.12s, box-shadow 0.12s;
+}
+.pdf-letter:active { transform: translateY(4px); box-shadow: 0 1px 0 color-mix(in srgb, var(--c) 55%, #fff); }
+
 /* ---------- otázky ---------- */
 .faq { background: #fff; }
 .faq-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: clamp(24px, 5vw, 72px); align-items: start; }
@@ -210,6 +227,8 @@ body::before { content: ''; position: fixed; inset: 0 0 auto; height: env(safe-a
   .steps-grid { grid-template-columns: 1fr; }
   .device.tall { max-width: 260px; }
   .faq-grid { grid-template-columns: 1fr; }
+  .print-grid { grid-template-columns: 1fr; }
+  .sheet-preview { max-width: 300px; }
 }
 @media (max-width: 640px) {
   body { font-size: 16px; }
@@ -224,5 +243,6 @@ body::before { content: ''; position: fixed; inset: 0 0 auto; height: env(safe-a
   .hero-text .lead { font-size: 1.05rem; }
   .final-inner { justify-content: center; text-align: center; }
   .final-inner .btn { width: 100%; }
+  .print-actions .btn { width: 100%; white-space: normal; text-align: center; padding-block: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }

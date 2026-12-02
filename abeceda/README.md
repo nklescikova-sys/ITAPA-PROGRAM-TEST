@@ -23,6 +23,7 @@ QR kód, ktorý otvorí dané písmeno priamo v aplikácii.
 10. [Rozhodnutia a predpoklady](#10-rozhodnutia-a-predpoklady)
 11. [Inšpirácia z konkurencie](#11-inšpirácia-z-konkurencie-čo-sme-prevzali-a-čomu-sa-vyhýbame)
 12. [Landing page](#12-landing-page)
+13. [Pracovné listy na tlač (PDF)](#13-pracovné-listy-na-tlač-pdf)
 
 ---
 
@@ -57,6 +58,7 @@ a offline režim fungujú až na adrese s `https://` (po nasadení, pozri nižš
 | `npm run preview` | spustí hotovú verziu z `dist/` (aj s offline režimom) |
 | `npm test` | spustí automatické testy obťahovania |
 | `npm run qr` | vygeneruje QR kódy do priečinka `qr/` |
+| `npm run pdf` | vygeneruje pracovné listy na tlač (PDF) do `public/pdf/` |
 | `npm run nahravky` | vypíše zoznam viet na nahranie |
 | `npm run obrazky` | znova vygeneruje zástupné obrázky zvieratiek |
 | `npx vite build --mode artifact && npx tsx scripts/artifact-page.ts` | pripraví náhľad aplikácie do jedného súboru (`dist-artifact/page.html`) pre claude.ai |
@@ -335,6 +337,7 @@ abeceda/
 │   ├── audio/sk, audio/en  MP3 nahrávky (zatiaľ prázdne → syntetický hlas)
 │   └── icons/              ikony aplikácie
 ├── qr/                     vygenerované QR kódy
+├── public/pdf/             pracovné listy na tlač (npm run pdf)
 ├── scripts/                qr.ts, audio-list.ts, placeholders.ts, map-build.ts, relief-build.py
 ├── src/
 │   ├── content/            ← OBSAH (meníte tu)
@@ -432,6 +435,30 @@ nesťahuje z cudzích serverov.
 - **Tlačidlá „Otvoriť aplikáciu“** vedú na `app/`.
 - **Doplniť pred zverejnením:** kontakt (e-mail alebo web), informácie o zošite (kde a za koľko kúpiť), názov
   aplikácie, ak sa zmení pracovný názov „Abeceda“, a odkaz na zásady ochrany súkromia.
+
+## 13. Pracovné listy na tlač (PDF)
+
+Príkaz `npm run pdf` (skript `scripts/pdf.ts`) vyrobí do `public/pdf/`:
+
+| Súbor | Obsah |
+| --- | --- |
+| `abeceda-pismeno-a.pdf` … `abeceda-pismeno-e.pdf` | jeden list A4 na písmeno |
+| `abeceda-tipy-pre-rodicov.pdf` | list s tipmi na hru bez obrazovky |
+| `abeceda-pracovne-listy-A-E.pdf` | všetky listy + tipy v jednom súbore (na tlač naraz) |
+
+a náhľad prvého listu `public/landing/pracovny-list-a.png` (na landing page a v časti pre rodičov).
+
+**Čo je na liste:** hlavička vo farbe písmena so zvieratkom, anglickým slovom a QR kódom (otvorí písmeno v aplikácii);
+ukážka veľkého a malého písmena s číslami ťahov a šípkami; 4 riadky na obťahovanie v štvorlinajke (pomôcky len pri
+prvom písmene v riadku, ako v aplikácii); riadok na samostatné písanie; rámček s doplnkovým písmenom (Ä, Č, Ď) alebo
+veľkým a malým písmenom spolu; tip pre rodičov.
+
+Tvary písmen sa berú z `src/content/strokes.ts`, texty z `letters.ts` a `tips.ts`, takže po pridaní písmena stačí
+spustiť `npm run pdf` znova. Skript potrebuje Playwright s prehliadačom Chromium
+(`npm i -D playwright && npx playwright install chromium`). PDF sú v repozitári už vygenerované.
+
+Na stiahnutie sú na landing page (sekcia „Pracovné listy na vytlačenie“) a v aplikácii v časti pre rodičov (karta
+„Na tlač“). PDF nie sú v offline balíku aplikácie (sťahujú sa, keď je internet).
 
 ## 10. Rozhodnutia a predpoklady
 

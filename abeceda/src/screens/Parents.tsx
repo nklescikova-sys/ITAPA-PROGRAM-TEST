@@ -8,12 +8,13 @@ import { AVATARS, MAX_PROFILES, newProfile, useStore } from '../lib/store';
 import { baseUrl, letterUrl, qrPng, qrSvg } from '../lib/qr';
 import { IconBack } from '../components/icons';
 
-type Tab = 'profily' | 'pokrok' | 'nastavenia' | 'tipy' | 'qr';
+type Tab = 'profily' | 'pokrok' | 'nastavenia' | 'tipy' | 'tlac' | 'qr';
 const TABS: { id: Tab; label: string }[] = [
   { id: 'pokrok', label: 'Pokrok' },
   { id: 'profily', label: 'Profily' },
   { id: 'nastavenia', label: 'Nastavenia' },
   { id: 'tipy', label: 'Tipy na hru' },
+  { id: 'tlac', label: 'Na tlač' },
   { id: 'qr', label: 'QR kódy' },
 ];
 
@@ -60,6 +61,7 @@ export function Parents() {
         {tab === 'pokrok' && <Progress />}
         {tab === 'nastavenia' && <SettingsPanel />}
         {tab === 'tipy' && <Tips />}
+        {tab === 'tlac' && <Printables />}
         {tab === 'qr' && <QrCodes />}
       </main>
     </div>
@@ -272,6 +274,49 @@ function Tips() {
           </div>
         </div>
       ))}
+    </section>
+  );
+}
+
+const PDF = `${import.meta.env.BASE_URL}pdf/`;
+
+/** Pracovné listy na tlač (vyrába ich skript npm run pdf do public/pdf/). */
+function Printables() {
+  const first = LETTERS[0].upper;
+  const last = LETTERS[LETTERS.length - 1].upper;
+  return (
+    <section className="printables">
+      <div className="print-top">
+        <img className="print-preview" src={`${import.meta.env.BASE_URL}landing/pracovny-list-a.png`} alt="Ukážka pracovného listu A" />
+        <div>
+          <p className="hint">
+            Pracovné listy A4 s rovnakými tvarmi a poradím ťahov ako v aplikácii: ukážka s číslami ťahov, riadky na
+            obťahovanie, riadok na samostatné písanie, doplnkové písmeno, QR kód a tip pre rodičov. Tlačte na bežný papier,
+            ideálne farebne (stačí aj čiernobielo).
+          </p>
+          <div className="print-buttons">
+            <a className="primary-link" href={`${PDF}abeceda-pracovne-listy-${first}-${last}.pdf`} download>
+              Všetky listy {first}–{last} (PDF)
+            </a>
+            <a className="secondary-link" href={`${PDF}abeceda-tipy-pre-rodicov.pdf`} download>
+              Tipy na hru (PDF)
+            </a>
+          </div>
+          <div className="print-letters">
+            {LETTERS.map((l) => (
+              <a
+                key={l.id}
+                href={`${PDF}abeceda-pismeno-${l.id}.pdf`}
+                download
+                style={{ ['--c' as string]: l.colors.main, ['--s' as string]: l.colors.soft, ['--d' as string]: l.colors.deep }}
+                aria-label={`Pracovný list ${l.upper} (PDF)`}
+              >
+                {l.upper}
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
     </section>
   );
 }

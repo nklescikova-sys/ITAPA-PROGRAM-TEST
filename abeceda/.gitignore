@@ -1,0 +1,6 @@
+node_modules
+dist
+*.local
+geo/
+dist-artifact
+dist-artifact-landing
